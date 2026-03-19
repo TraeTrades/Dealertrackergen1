@@ -1,0 +1,337 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 12%);
+  --muted-foreground: hsl(0, 0%, 64%);
+  --popover: hsl(0, 0%, 12%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 12%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 20%);
+  --input: hsl(0, 0%, 12%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(0, 0%, 12%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(0, 0%, 12%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(60, 9%, 98%);
+  --ring: hsl(0, 0%, 20%);
+  --radius: 0.5rem;
+  
+  /* Dealership specific colors */
+  --dealership-surface: hsl(0, 0%, 12%);
+  --dealership-purple: hsl(291, 64%, 42%);
+  --dealership-green: hsl(122, 39%, 49%);
+  --dealership-yellow: hsl(36, 77%, 49%);
+  --dealership-red: hsl(4, 90%, 58%);
+  --dealership-shipping: hsl(187, 100%, 42%);
+  --nardo-gray: hsl(0, 0%, 55%);
+}
+
+/* Large text mode */
+.large-text {
+  font-size: 125%;
+}
+
+.large-text .vehicle-tile {
+  transform: scale(1.1);
+}
+
+.large-text h1 {
+  font-size: 150%;
+}
+
+.large-text h2 {
+  font-size: 140%;
+}
+
+.large-text .text-xl {
+  font-size: 1.5rem;
+}
+
+.large-text .text-2xl {
+  font-size: 2rem;
+}
+
+.large-text .text-3xl {
+  font-size: 2.5rem;
+}
+
+/* Simplified flashing animations that override existing styles */
+@keyframes flashNew {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.7;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes flashOverdue {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+/* Pulsing border effect */
+@keyframes borderPulse {
+  0%, 100% { 
+    border-width: 2px;
+    border-color: currentColor;
+  }
+  50% { 
+    border-width: 4px;
+    border-color: white;
+  }
+}
+
+/* Apply flashing animations to urgent tiles */
+.flash-new {
+  animation: flashNew 1.5s ease-in-out infinite, borderPulse 1.5s ease-in-out infinite;
+}
+
+.flash-overdue {
+  animation: flashOverdue 1.2s ease-in-out infinite, borderPulse 1.2s ease-in-out infinite;
+}
+
+/* Vehicle tile improvements */
+.vehicle-tile {
+  min-height: 200px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Enhanced time display styling */
+.time-display {
+  transition: all 0.2s ease-in-out;
+}
+
+.time-display:hover {
+  transform: scale(1.05);
+}
+
+/* Flip Animation Styles */
+.flip-container {
+  perspective: 1000px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-container.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  top: 0;
+  left: 0;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Prevent overlap issues with absolute positioned elements */
+.vehicle-tile .edit-controls {
+  z-index: 10;
+}
+
+.vehicle-tile .batch-checkbox {
+  z-index: 10;
+}
+
+.vehicle-tile .star-button {
+  z-index: 10;
+}
+
+.vehicle-tile .shipping-badge {
+  z-index: 5;
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 12%);
+  --muted-foreground: hsl(0, 0%, 64%);
+  --popover: hsl(0, 0%, 12%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 12%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 20%);
+  --input: hsl(0, 0%, 12%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(0, 0%, 12%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(0, 0%, 12%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(60, 9%, 98%);
+  --ring: hsl(0, 0%, 20%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .vehicle-tile {
+    @apply transition-all duration-300 cursor-pointer rounded-xl shadow-lg;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    min-height: 180px;
+    aspect-ratio: 1.2;
+  }
+  
+  .vehicle-tile:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* Optimize tile size for large screens */
+  @media (min-width: 1920px) {
+    .vehicle-tile {
+      min-height: 220px;
+      font-size: 1.1rem;
+    }
+    
+    .vehicle-tile h3 {
+      font-size: 1.4rem;
+    }
+    
+    .vehicle-tile .text-xs {
+      font-size: 0.9rem;
+    }
+    
+    .vehicle-tile .text-sm {
+      font-size: 1rem;
+    }
+  }
+  
+  @media (min-width: 1440px) and (max-width: 1919px) {
+    .vehicle-tile {
+      min-height: 200px;
+      font-size: 1.05rem;
+    }
+    
+    .vehicle-tile h3 {
+      font-size: 1.3rem;
+    }
+    
+    .vehicle-tile .text-xs {
+      font-size: 0.85rem;
+    }
+    
+    .vehicle-tile .text-sm {
+      font-size: 0.95rem;
+    }
+  }
+  
+  .tile-purple {
+    background: linear-gradient(135deg, hsl(291, 64%, 42%) 0%, hsl(291, 64%, 38%) 100%);
+  }
+  
+  .tile-green {
+    background: linear-gradient(135deg, hsl(122, 39%, 49%) 0%, hsl(122, 39%, 45%) 100%);
+  }
+  
+  .tile-yellow {
+    background: linear-gradient(135deg, hsl(36, 77%, 49%) 0%, hsl(36, 77%, 45%) 100%);
+  }
+  
+  .tile-red {
+    background: linear-gradient(135deg, hsl(4, 90%, 58%) 0%, hsl(4, 90%, 54%) 100%);
+  }
+  
+  .tile-shipping {
+    background: linear-gradient(135deg, hsl(187, 100%, 42%) 0%, hsl(187, 100%, 38%) 100%);
+  }
+  
+  .grid-container {
+    @apply grid gap-4 p-5;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  @media (max-width: 1024px) {
+    .grid-container {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .grid-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .grid-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .fab {
+    @apply fixed bottom-24 right-6 z-50 w-14 h-14 rounded-full text-white flex items-center justify-center transition-all duration-300;
+    background: linear-gradient(135deg, hsl(207, 90%, 54%) 0%, hsl(207, 90%, 50%) 100%);
+    box-shadow: 0 8px 24px rgba(25, 118, 210, 0.4);
+  }
+  
+  .fab:hover {
+    @apply scale-110;
+    box-shadow: 0 12px 32px rgba(25, 118, 210, 0.6);
+  }
+  
+  .nav-item {
+    @apply transition-all duration-300;
+  }
+  
+  .nav-item.active {
+    background: linear-gradient(135deg, hsl(207, 90%, 54%) 0%, hsl(207, 90%, 50%) 100%);
+  }
+  
+  .shipping-badge {
+    @apply animate-pulse;
+    background: linear-gradient(135deg, hsl(187, 100%, 42%) 0%, hsl(187, 100%, 38%) 100%);
+  }
+  
+  .form-input {
+    @apply bg-card border-2 border-border transition-colors duration-300;
+  }
+  
+  .form-input:focus {
+    @apply border-primary;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+  }
+}
